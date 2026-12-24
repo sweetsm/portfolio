@@ -4,11 +4,7 @@ const LINKS = {
     smartwealthDemo: 'https://marwahoumayed22.github.io/SmartWealth/?demo',
     smartwealthCode: 'https://github.com/marwahoumayed22/SmartWealth',
     montrealDemo: '',
-    montrealCode: '',
-
-    attestationWharton: '',
-    attestationEpfl: '',
-    attestationGoogle: ''
+    montrealCode: ''
 };
 
 const MONTREAL_CAPTURE = { src: '', fr: '', en: '' };
