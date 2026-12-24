@@ -428,35 +428,39 @@ dt {
 
 .certificate {
     display: grid;
-    grid-template-columns: 17rem minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 0.4rem clamp(1.5rem, 3vw, 2.5rem);
-    align-items: baseline;
-    padding-block: 1.8rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(2.2rem, 4vw, 3.2rem);
     border-top: 1px solid var(--plum);
 }
 
-.certificate p {
-    grid-column: 3;
+.certificate:last-child {
+    border-bottom: 1px solid var(--plum);
 }
 
-.certificate .issuer {
-    grid-column: 1;
-    font-weight: 650;
+.school-name {
+    margin: -0.12em 0 0.18em -0.03em;
+    font: 500 clamp(3.4rem, 7.4vw, 6.2rem)/1 var(--display);
+    font-variation-settings: 'opsz' 30;
+    letter-spacing: -0.03em;
 }
 
-.certificate a {
+.takeaways {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 2rem;
+    margin-block: 1.6rem;
+}
+
+.proof {
     font-weight: 600;
-}
-
-.certificate.planned {
-    border-top-style: dashed;
 }
 
 .education {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
     gap: 2.5rem;
-    margin-top: 3rem;
+    margin-top: clamp(3rem, 5vw, 4rem);
 }
 
 .education p {
@@ -517,6 +521,10 @@ dt {
 }
 
 @media (max-width: 1000px) {
+    .takeaways {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .menu-toggle {
         display: block;
     }
@@ -566,11 +574,6 @@ dt {
 }
 
 @media (max-width: 760px) {
-    .certificate p,
-    .certificate .issuer {
-        grid-column: 1;
-    }
-
     .hero::before {
         background-position: 72% 0;
         background-size: 230% 100%;
@@ -595,6 +598,7 @@ dt {
     }
 
     .entry,
+    .takeaways,
     .toolbox,
     .facts:not(.stacked) {
         grid-template-columns: minmax(0, 1fr);
