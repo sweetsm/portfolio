@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!-- Pour modifier un texte : le français est dans la balise, l'anglais juste à côté, dans data-en.
+     Les liens, le CV, les attestations et les captures se règlent en haut de portfolio.js. -->
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Marwa Houmayed | Business intelligence and data analytics">Marwa Houmayed | Intelligence d’affaires et analyse de données</title>
+    <meta name="description"
+          content="Portfolio de Marwa Houmayed, finissante en informatique à l’Université de Montréal : tableau de bord financier, analyse de données, SQL et intelligence d’affaires."
+          data-en-content="Portfolio of Marwa Houmayed, final-year computer science student at Université de Montréal: financial dashboard, data analysis, SQL and business intelligence.">
+    <meta name="author" content="Marwa Houmayed">
+    <meta name="theme-color" content="#cdbce6">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Marwa Houmayed | Intelligence d’affaires et analyse de données">
+    <meta property="og:description" content="Tableau de bord financier, analyse de données, SQL et intelligence d’affaires.">
+    <meta property="og:url" content="https://sweetsm.github.io/portfolio/">
+    <meta property="og:image" content="https://sweetsm.github.io/portfolio/smartwealth.jpg">
+    <meta property="og:image:alt" content="Tableau de bord SmartWealth">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:locale:alternate" content="en_CA">
+    <link rel="canonical" href="https://sweetsm.github.io/portfolio/">
+    <link rel="alternate" hreflang="fr" href="https://sweetsm.github.io/portfolio/">
+    <link rel="alternate" hreflang="en" href="https://sweetsm.github.io/portfolio/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://sweetsm.github.io/portfolio/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Marwa Houmayed",
+        "url": "https://sweetsm.github.io/portfolio/",
+        "email": "mailto:marwa.houmayed@umontreal.ca",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Université de Montréal" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "QC", "addressCountry": "CA" },
+        "knowsLanguage": ["fr", "en", "ar", "es"],
+        "sameAs": ["https://www.linkedin.com/in/marwa-houmayed", "https://github.com/sweetsm"]
+    }
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 80 80'%3E%3Cg fill='%235f3d8c'%3E%3Cpath id='p' d='M0 0C-14-8-16-28 0-38 16-28 14-8 0 0'/%3E%3Cuse href='%23p' transform='rotate(90)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(270)'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400..700&display=swap">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Applique le thème avant l'affichage, pour éviter un éclair blanc en mode sombre. -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) { /* stockage bloqué */ }
+            var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        })();
+    </script>
+    <script src="portfolio.js" defer></script>
+</head>
+<body>
+    <a href="#contenu" class="skip-link" data-en="Skip to content">Aller au contenu</a>
+
+    <!-- ===== NAVIGATION ===== -->
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a href="#accueil" class="site-name">
+                <svg viewBox="-40 -40 80 80" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M0 0C-14-8-16-28 0-38 16-28 14-8 0 0"/><path d="M0 0C-14-8-16-28 0-38 16-28 14-8 0 0" transform="rotate(90)"/><path d="M0 0C-14-8-16-28 0-38 16-28 14-8 0 0" transform="rotate(180)"/><path d="M0 0C-14-8-16-28 0-38 16-28 14-8 0 0" transform="rotate(270)"/></svg>
+                Marwa Houmayed
+            </a>
+            <nav id="menu" class="menu" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+                <a href="#profil" data-en="Profile">Profil</a>
+                <a href="#projets" data-en="Projects">Projets</a>
+                <a href="#competences" data-en="Skills">Compétences</a>
+                <a href="#certifications" data-en="Certifications">Certifications</a>
+                <a href="#experience" data-en="Experience">Expérience</a>
+                <a href="#contact" data-en="Contact">Contact</a>
+            </nav>
+            <div class="controls">
+                <button type="button" id="langToggle" class="control" lang="en" aria-label="EN, English version">EN</button>
+                <button type="button" id="themeToggle" class="control" aria-label="Mode sombre" data-en-aria-label="Dark mode" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+                </button>
+                <button type="button" id="menuToggle" class="control menu-toggle" aria-expanded="false" aria-controls="menu" data-en="Menu">Menu</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <!-- ===== ACCUEIL ===== -->
+        <section id="accueil" class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <h1>Marwa Houmayed</h1>
+                    <p class="hero-lead" data-en="I turn data into metrics and dashboards that help people decide.">Je transforme des données en indicateurs et en tableaux de bord qui aident à décider.</p>
+                    <p class="hero-goal" data-en="A final-year computer science student at Université de Montréal, I combine data analysis, business intelligence and web development.">Finissante en informatique à l’Université de Montréal, je combine analyse de données, intelligence d’affaires et développement Web.</p>
+                    <div class="actions">
+                        <a href="#projets" class="button" data-en="See my projects">Voir mes projets</a>
+                        <a href="#contact" class="button button-outline" data-en="Contact me">Me contacter</a>
+                        <a class="button button-outline" data-link="cv" download hidden data-en="Download my resume">Télécharger mon CV</a>
+                    </div>
+                </div>
+                <dl class="summary">
+                    <div>
+                        <dt data-en="Data analysis">Analyse de données</dt>
+                        <dd data-en="Metrics, visualizations, SQL, probability and statistics">Indicateurs, visualisations, SQL, probabilités et statistiques</dd>
+                    </div>
+                    <div>
+                        <dt data-en="Certifications">Certifications</dt>
+                        <dd data-en="FinTech, Wharton; Smart Cities, EPFL">FinTech, Wharton&nbsp;; Smart Cities, EPFL</dd>
+                    </div>
+                    <div>
+                        <dt data-en="In-company internship">Stage en entreprise</dt>
+                        <dd data-en="Allianz Maroc, IT department">Allianz Maroc, département informatique</dd>
+                    </div>
+                    <div>
+                        <dt data-en="Languages">Langues</dt>
+                        <dd data-en="French, English, Arabic, Spanish (intermediate)">Français, anglais, arabe, espagnol (intermédiaire)</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ===== PROFIL ===== -->
+        <section id="profil" class="section">
+            <div class="wrap split">
+                <h2 data-en="Profile">Profil</h2>
+                <div class="prose">
+                    <p class="lead" data-en="A good analysis is only useful if people understand it.">Une bonne analyse n’est utile que si on la comprend.</p>
+                    <p data-en="That idea guides my projects. SmartWealth makes the performance of a portfolio readable at a glance. I am now preparing Montréal Retail &amp; Market Intelligence, which applies the same approach to the city’s retail market.">Cette idée guide mes projets. SmartWealth rend la performance d’un portefeuille lisible d’un coup d’œil. Je prépare maintenant Montréal Retail &amp; Market Intelligence, qui applique la même démarche au commerce de détail montréalais.</p>
+                    <p data-en="At Allianz Maroc, I saw how a large insurer relies on its information systems. As a tutor and a mentor, I learned to explain complex subjects to very different people.">Chez Allianz Maroc, j’ai vu comment un grand assureur s’appuie sur ses systèmes d’information. Comme tutrice et mentore, j’ai appris à expliquer des sujets complexes à des personnes très différentes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJETS ===== -->
+        <section id="projets" class="section section-tint">
+            <div class="wrap">
+                <h2 data-en="Projects">Projets</h2>
+
+                <article class="feature">
+                    <figure class="capture">
+                        <img src="smartwealth.jpg" width="1000" height="620" loading="lazy"
+                             alt="Portefeuille SmartWealth : valeur totale, montant investi, gains, variation du jour et graphique de répartition."
+                             data-en-alt="SmartWealth portfolio: total value, amount invested, gains, daily change and allocation chart (interface in French).">
+                        <figcaption data-en="Sample data">Données d’exemple</figcaption>
+                    </figure>
+                    <div>
+                        <h3>SmartWealth</h3>
+                        <p class="context" data-en="Personal project, digital finance">Projet personnel, finance numérique</p>
+                        <p data-en="A financial dashboard to look up a stock, track a portfolio and compare securities.">Un tableau de bord financier pour rechercher une action, suivre un portefeuille et comparer des titres.</p>
+                        <p data-en="Its calculations are separated from the interface and covered by 13 unit tests. When the data source is unavailable, a demo mode takes over automatically.">Ses calculs sont séparés de l’interface et vérifiés par 13 tests unitaires. Si la source de données est indisponible, un mode démo prend automatiquement le relais.</p>
+                        <ul class="links">
+                            <li hidden><a data-link="smartwealthDemo" aria-label="Voir la démo de SmartWealth" data-en-aria-label="View the demo of SmartWealth" data-en="View the demo">Voir la démo</a></li>
+                            <li hidden><a data-link="smartwealthCode" aria-label="Code source de SmartWealth" data-en-aria-label="Source code of SmartWealth" data-en="Source code">Code source</a></li>
+                        </ul>
+                    </div>
+                    <dl class="facts">
+                        <div>
+                            <dt data-en="Features">Fonctionnalités</dt>
+                            <dd data-en="Stock search, portfolio tracking, comparison of up to 3 stocks, related news, purchase calculator">Recherche d’actions, suivi de portefeuille, comparaison de 3 actions au maximum, actualités liées, calculateur d’achat</dd>
+                        </div>
+                        <div>
+                            <dt data-en="Financial metrics">Indicateurs financiers</dt>
+                            <dd data-en="Total value, amount invested, weighted average price, gains and losses in $ and %, daily change">Valeur totale, montant investi, prix moyen pondéré, gains et pertes en $ et en %, variation du jour</dd>
+                        </div>
+                        <div>
+                            <dt data-en="Visualizations">Visualisations</dt>
+                            <dd data-en="30-day price history and portfolio allocation">Évolution du prix sur 30 jours et répartition du portefeuille</dd>
+                        </div>
+                        <div>
+                            <dt data-en="Technologies">Technologies</dt>
+                            <dd data-en="JavaScript, Chart.js, Alpha Vantage REST API, HTML and CSS">JavaScript, Chart.js, API REST Alpha Vantage, HTML et CSS</dd>
+                        </div>
+                    </dl>
+                </article>
+
+                <article class="feature">
+                    <div>
+                        <h3>Montréal Retail &amp; Market Intelligence</h3>
+                        <p class="context" data-en="Project in preparation, business intelligence">Projet en préparation, intelligence d’affaires</p>
+                        <p data-en="Which Montréal neighbourhoods are best suited to opening a new business? This project will analyze the local market to support that decision.">Quels quartiers de Montréal se prêtent le mieux à l’ouverture d’un nouveau commerce&nbsp;? Ce projet analysera le marché local pour éclairer cette décision.</p>
+                        <ul class="links">
+                            <li hidden><a data-link="montrealDemo" aria-label="Voir la démo de Montréal Retail &amp; Market Intelligence" data-en-aria-label="View the demo of Montréal Retail &amp; Market Intelligence" data-en="View the demo">Voir la démo</a></li>
+                            <li hidden><a data-link="montrealCode" aria-label="Code source de Montréal Retail &amp; Market Intelligence" data-en-aria-label="Source code of Montréal Retail &amp; Market Intelligence" data-en="Source code">Code source</a></li>
+                        </ul>
+                        <figure class="capture" id="montrealCapture" hidden></figure>
+                    </div>
+                    <dl class="facts stacked">
+                        <div>
+                            <dt data-en="Planned analysis">Analyse prévue</dt>
+                            <dd data-en="Purchasing power, demographics, competition and accessibility by neighbourhood">Pouvoir d’achat, démographie, concurrence et accessibilité par quartier</dd>
+                        </div>
+                        <div>
+                            <dt data-en="Intended result">Résultat visé</dt>
+                            <dd data-en="An interactive dashboard to compare neighbourhoods">Un tableau de bord interactif pour comparer les quartiers</dd>
+                        </div>
+                        <div>
+                            <dt data-en="Tools being considered">Outils envisagés</dt>
+                            <dd data-en="Python, SQL and Power BI">Python, SQL et Power BI</dd>
+                        </div>
+                    </dl>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== COMPÉTENCES ===== -->
+        <section id="competences" class="section">
+            <div class="wrap split">
+                <h2 data-en="Skills">Compétences</h2>
+                <div>
+                    <div class="strength">
+                        <h3 data-en="Analyzing and measuring">Analyser et mesurer</h3>
+                        <p data-en="I choose metrics that answer a question, calculate them and test the results.">Je choisis des indicateurs qui répondent à une question, je les calcule et je teste les résultats.</p>
+                    </div>
+                    <div class="strength">
+                        <h3 data-en="Visualizing for decisions">Visualiser pour décider</h3>
+                        <p data-en="I bring key figures and interactive charts together in dashboards that are easy to read.">Je réunis chiffres clés et graphiques interactifs dans des tableaux de bord faciles à lire.</p>
+                    </div>
+                    <div class="strength">
+                        <h3 data-en="SQL, probability and statistics">SQL, probabilités et statistiques</h3>
+                        <p data-en="I learned the foundations in my courses at Université de Montréal: querying a database and reasoning about data.">J’en ai acquis les bases dans mes cours à l’Université de Montréal : interroger une base de données et raisonner à partir de données.</p>
+                    </div>
+                    <div class="strength">
+                        <h3 data-en="Understanding the business context">Comprendre le contexte d’affaires</h3>
+                        <p data-en="My internship in insurance and my FinTech training help me connect data to the needs of an organization.">Mon stage en assurance et ma formation en FinTech m’aident à relier les données aux besoins d’une organisation.</p>
+                    </div>
+                    <dl class="toolbox">
+                        <div>
+                            <dt data-en="Programming languages">Langages</dt>
+                            <dd data-en="Python, SQL, Java, JavaScript, TypeScript, HTML and CSS">Python, SQL, Java, JavaScript, TypeScript, HTML et CSS</dd>
+                        </div>
+                        <div>
+                            <dt data-en="Web and data">Web et données</dt>
+                            <dd data-en="Chart.js, REST APIs, MongoDB, React, Node.js, Express">Chart.js, API REST, MongoDB, React, Node.js, Express</dd>
+                        </div>
+                        <div>
+                            <dt data-en="Tools">Outils</dt>
+                            <dd data-en="Git and GitHub, VS Code, Figma, unit testing">Git et GitHub, VS Code, Figma, tests unitaires</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CERTIFICATIONS ET FORMATION ===== -->
+        <section id="certifications" class="section section-tint">
+            <div class="wrap">
+                <h2 class="spaced" data-en="Certifications and education">Certifications et formation</h2>
+                <div class="certificates">
+                    <article class="certificate">
+                        <p class="issuer" data-en="Wharton, University of Pennsylvania">Wharton, University of Pennsylvania</p>
+                        <h3 data-en="FinTech Specialization">Spécialisation FinTech</h3>
+                        <p data-en="4 courses on Coursera: payments and regulation, cryptocurrency and blockchain, crowdfunding, artificial intelligence and InsurTech.">4 cours sur Coursera : paiements et réglementation, cryptomonnaies et blockchain, financement participatif, intelligence artificielle et InsurTech.</p>
+                        <p hidden><a data-link="attestationWharton" aria-label="Voir l’attestation : Spécialisation FinTech" data-en-aria-label="View the certificate: FinTech Specialization" data-en="View the certificate">Voir l’attestation</a></p>
+                    </article>
+                    <article class="certificate">
+                        <p class="issuer">EPFL</p>
+                        <h3>Smart Cities</h3>
+                        <p data-en="Course on smart cities.">Cours sur les villes intelligentes.</p>
+                        <p hidden><a data-link="attestationEpfl" aria-label="Voir l’attestation : Smart Cities" data-en-aria-label="View the certificate: Smart Cities" data-en="View the certificate">Voir l’attestation</a></p>
+                    </article>
+                    <article class="certificate planned">
+                        <p class="issuer">Google</p>
+                        <h3>Business Intelligence</h3>
+                        <p data-en="Planned certification.">Certification prévue.</p>
+                        <p hidden><a data-link="attestationGoogle" aria-label="Voir l’attestation : Google Business Intelligence" data-en-aria-label="View the certificate: Google Business Intelligence" data-en="View the certificate">Voir l’attestation</a></p>
+                    </article>
+                </div>
+                <div class="education">
+                    <article class="degree">
+                        <h3 data-en="Bachelor’s degree in computer science">Baccalauréat en informatique</h3>
+                        <p data-en="Université de Montréal, 2023 to 2027">Université de Montréal, 2023 à 2027</p>
+                        <p data-en="Courses include probability and statistics, data structures, software engineering, web design and development, and human-computer interaction.">Cours suivis, entre autres : probabilités et statistiques, structures de données, génie logiciel, design et développement Web, et interfaces personne-machine.</p>
+                    </article>
+                    <article class="degree">
+                        <h3 data-en="Language tests">Tests de langue</h3>
+                        <p data-en="TCF (French) and TOEFL iBT (English)">TCF (français) et TOEFL iBT (anglais)</p>
+                        
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXPÉRIENCE ===== -->
+        <section id="experience" class="section">
+            <div class="wrap split">
+                <h2 data-en="Experience">Expérience</h2>
+                <div>
+                    <article class="entry">
+                        <p class="entry-date" data-en="December 2025 to 2026">Décembre 2025 à 2026</p>
+                        <div>
+                            <h3 data-en="Student mentor">Mentore étudiante (parrainage)</h3>
+                            <p class="entry-place" data-en="Université de Montréal">Université de Montréal</p>
+                            <p data-en="Point of contact for newly arrived students: I guided them through how the university works, campus resources and life in Montréal, from daily logistics to cultural adaptation.">Personne-ressource pour les étudiants nouvellement arrivés, je les ai guidés dans le fonctionnement de l’université, les ressources du campus et la vie à Montréal, de la logistique quotidienne à l’adaptation culturelle.</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <p class="entry-date" data-en="July 2025 to 2026">Juillet 2025 à 2026</p>
+                        <div>
+                            <h3 data-en="Tutor">Tutrice</h3>
+                            <p class="entry-place" data-en="Tutorat Pro, Montréal (part-time)">Tutorat Pro, Montréal (temps partiel)</p>
+                            <p data-en="I supported elementary, high school and CEGEP students in various subjects, adapting my explanations to each one and tracking their progress.">J’ai accompagné des élèves du primaire, du secondaire et du cégep dans diverses matières, en adaptant mes explications à chacun et en suivant leur progression.</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <p class="entry-date" data-en="July to August 2024">Juillet à août 2024</p>
+                        <div>
+                            <h3 data-en="Intern, IT department">Stagiaire, département informatique</h3>
+                            <p class="entry-place" data-en="Allianz Maroc, Casablanca">Allianz Maroc, Casablanca</p>
+                            <p data-en="I took part in digital transformation projects and learned how the information systems of a large insurer work.">J’ai participé à des projets de transformation numérique et découvert le fonctionnement des systèmes d’information d’un grand assureur.</p>
+                        </div>
+                    </article>
+
+                    <h3 class="list-title" data-en="Volunteering">Engagement bénévole</h3>
+                    <article class="entry">
+                        <p class="entry-date" data-en="June to July 2024">Juin à juillet 2024</p>
+                        <div>
+                            <h4 data-en="Casablanca youth centre">Maison de jeunes de Casablanca</h4>
+                            <p data-en="I led creative, educational and civic workshops for teenagers.">J’ai animé des ateliers créatifs, éducatifs et citoyens pour des adolescents.</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <p class="entry-date" data-en="June to August 2023">Juin à août 2023</p>
+                        <div>
+                            <h4 data-en="Moroccan Association for Older Adults">Association marocaine des personnes âgées</h4>
+                            <p data-en="I read and talked with older adults and kept them company.">J’ai partagé des lectures, des conversations et des moments d’écoute avec des personnes âgées.</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <p class="entry-date" data-en="February to March 2022">Février à mars 2022</p>
+                        <div>
+                            <h4 data-en="Shelter for women in vulnerable situations">Maison d’accueil pour femmes en situation de précarité</h4>
+                            <p data-en="I took part in support activities and led workshops.">J’ai participé à des actions solidaires et animé des ateliers.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact" class="section contact">
+            <div class="wrap split">
+                <h2 data-en="Contact">Contact</h2>
+                <div>
+                    <p class="lead" data-en="I am open to internships and projects in business intelligence and data analytics.">Je suis ouverte aux stages et aux projets en intelligence d’affaires et en analyse de données.</p>
+                    <p class="email"><a href="mailto:marwa.houmayed@umontreal.ca">marwa.houmayed@umontreal.ca</a></p>
+                    <ul class="links">
+                        <li><a href="https://www.linkedin.com/in/marwa-houmayed" rel="me">LinkedIn</a></li>
+                        <li><a href="https://github.com/sweetsm" rel="me">GitHub</a></li>
+                        <li hidden><a data-link="cv" download data-en="Download my resume">Télécharger mon CV</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>© 2026 Marwa Houmayed, Montréal</p>
+        </div>
+    </footer>
+</body>
+</html>
