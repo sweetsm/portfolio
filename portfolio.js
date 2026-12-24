@@ -1,15 +1,3 @@
-// ============================================================
-// PORTFOLIO DE MARWA HOUMAYED
-// 1. Réglages   2. Contenu optionnel   3. Langue
-// 4. Thème      5. Navigation          6. Démarrage
-// ============================================================
-
-// === 1. RÉGLAGES ===
-// Un lien vide ('') reste masqué sur le site. Remplissez-le et il apparaît.
-// Les fichiers se déposent à côté de index.html : on écrit seulement leur nom, sans barre oblique au début.
-
-// Exemple : { fr: 'cv-marwa-houmayed-fr.pdf', en: 'cv-marwa-houmayed-en.pdf' }
-// S'il n'y a qu'une version du CV, elle est proposée dans les deux langues.
 const CV = { fr: '', en: '' };
 
 const LINKS = {
@@ -18,29 +6,24 @@ const LINKS = {
     montrealDemo: '',
     montrealCode: '',
 
-    // Adresse Coursera ou nom d'un PDF, par exemple 'attestation-fintech.pdf'.
     attestationWharton: '',
     attestationEpfl: '',
     attestationGoogle: ''
 };
 
-// Capture du projet montréalais. fr et en décrivent l'image pour les personnes qui ne la voient pas.
 const MONTREAL_CAPTURE = { src: '', fr: '', en: '' };
 
 const SITE_URL = 'https://sweetsm.github.io/portfolio/';
 
 const root = document.documentElement;
 
-// Le stockage du navigateur peut être bloqué : le site fonctionne alors sans mémoriser les choix.
 function readSetting(key) {
     try { return localStorage.getItem(key); } catch (error) { return null; }
 }
 
 function saveSetting(key, value) {
-    try { localStorage.setItem(key, value); } catch (error) { /* choix non mémorisé */ }
+    try { localStorage.setItem(key, value); } catch (error) {}
 }
-
-// === 2. CONTENU OPTIONNEL ===
 
 function showOptionalContent() {
     document.querySelectorAll('[data-link]').forEach(link => {
@@ -53,7 +36,6 @@ function showOptionalContent() {
         if (container) container.hidden = false;
     });
 
-    // Une liste de liens entièrement masquée ne doit pas laisser d'espace vide.
     document.querySelectorAll('.links').forEach(list => {
         list.hidden = !list.querySelector('li:not([hidden])');
     });
@@ -68,17 +50,12 @@ function showOptionalContent() {
         figure.hidden = false;
     }
 
-    // Une image introuvable est retirée, plutôt que d'afficher une icône brisée.
     document.querySelectorAll('.capture img').forEach(image => {
         const removeCapture = () => image.closest('.capture').remove();
         if (image.complete && image.naturalWidth === 0 && image.currentSrc) removeCapture();
         else image.addEventListener('error', removeCapture);
     });
 }
-
-// === 3. LANGUE ===
-// data-en remplace le texte ; data-en-xxx remplace l'attribut xxx.
-// Le français d'origine est gardé en mémoire pour le retour.
 
 const TRANSLATED_ATTRIBUTES = ['content', 'aria-label', 'alt'];
 const frenchText = new Map();
@@ -106,7 +83,6 @@ function setLanguage(language) {
         link.href = CV[language] || CV.fr || CV.en;
     });
 
-    // Chaque langue a sa propre adresse de référence pour les moteurs de recherche.
     document.querySelector('link[rel="canonical"]').href = SITE_URL + (isEnglish ? '?lang=en' : '');
 
     root.lang = isEnglish ? 'en-CA' : 'fr-CA';
@@ -120,13 +96,10 @@ langToggle.addEventListener('click', () => {
     setLanguage(language);
     saveSetting('language', language);
 
-    // L'adresse suit la langue : le lien « ?lang=en » peut être envoyé directement.
     const url = new URL(location.href);
     url.searchParams.set('lang', language);
-    try { history.replaceState(null, '', url); } catch (error) { /* fichier ouvert localement */ }
+    try { history.replaceState(null, '', url); } catch (error) {}
 });
-
-// === 4. THÈME ===
 
 const themeToggle = document.getElementById('themeToggle');
 
@@ -141,8 +114,6 @@ themeToggle.addEventListener('click', () => {
     setTheme(theme);
     saveSetting('theme', theme);
 });
-
-// === 5. NAVIGATION ===
 
 const menu = document.getElementById('menu');
 const menuToggle = document.getElementById('menuToggle');
@@ -163,7 +134,6 @@ document.addEventListener('keydown', event => {
     }
 });
 
-// Souligne la section visible dans le menu.
 const sectionObserver = new IntersectionObserver(entries => {
     entries.filter(entry => entry.isIntersecting).forEach(entry => {
         menuLinks.forEach(link => {
@@ -174,8 +144,6 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '-30% 0px -65% 0px' });
 
 document.querySelectorAll('main > section').forEach(section => sectionObserver.observe(section));
-
-// === 6. DÉMARRAGE ===
 
 showOptionalContent();
 setTheme(root.dataset.theme);
