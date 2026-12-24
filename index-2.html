@@ -1,6 +1,4 @@
 <!DOCTYPE html>
-<!-- Pour modifier un texte : le français est dans la balise, l'anglais juste à côté, dans data-en.
-     Les liens, le CV, les attestations et les captures se règlent en haut de portfolio.js. -->
 <html lang="fr-CA">
 <head>
     <meta charset="UTF-8">
@@ -44,11 +42,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400..700&display=swap">
     <link rel="stylesheet" href="style.css">
 
-    <!-- Applique le thème avant l'affichage, pour éviter un éclair blanc en mode sombre. -->
     <script>
         (function () {
             var saved = null;
-            try { saved = localStorage.getItem('theme'); } catch (e) { /* stockage bloqué */ }
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
             var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
             document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         })();
@@ -58,7 +55,6 @@
 <body>
     <a href="#contenu" class="skip-link" data-en="Skip to content">Aller au contenu</a>
 
-    <!-- ===== NAVIGATION ===== -->
     <header class="site-header">
         <div class="wrap header-row">
             <a href="#accueil" class="site-name">
@@ -84,11 +80,10 @@
     </header>
 
     <main id="contenu">
-        <!-- ===== ACCUEIL ===== -->
         <section id="accueil" class="hero">
             <div class="wrap hero-grid">
+                <h1>Marwa Houmayed</h1>
                 <div>
-                    <h1>Marwa Houmayed</h1>
                     <p class="hero-lead" data-en="I turn data into metrics and dashboards that help people decide.">Je transforme des données en indicateurs et en tableaux de bord qui aident à décider.</p>
                     <p class="hero-goal" data-en="A final-year computer science student at Université de Montréal, I combine data analysis, business intelligence and web development.">Finissante en informatique à l’Université de Montréal, je combine analyse de données, intelligence d’affaires et développement Web.</p>
                     <div class="actions">
@@ -118,7 +113,6 @@
             </div>
         </section>
 
-        <!-- ===== PROFIL ===== -->
         <section id="profil" class="section">
             <div class="wrap split">
                 <h2 data-en="Profile">Profil</h2>
@@ -130,7 +124,6 @@
             </div>
         </section>
 
-        <!-- ===== PROJETS ===== -->
         <section id="projets" class="section section-tint">
             <div class="wrap">
                 <h2 data-en="Projects">Projets</h2>
@@ -201,7 +194,6 @@
             </div>
         </section>
 
-        <!-- ===== COMPÉTENCES ===== -->
         <section id="competences" class="section">
             <div class="wrap split">
                 <h2 data-en="Skills">Compétences</h2>
@@ -240,7 +232,6 @@
             </div>
         </section>
 
-        <!-- ===== CERTIFICATIONS ET FORMATION ===== -->
         <section id="certifications" class="section section-tint">
             <div class="wrap">
                 <h2 class="spaced" data-en="Certifications and education">Certifications et formation</h2>
@@ -279,7 +270,6 @@
             </div>
         </section>
 
-        <!-- ===== EXPÉRIENCE ===== -->
         <section id="experience" class="section">
             <div class="wrap split">
                 <h2 data-en="Experience">Expérience</h2>
@@ -335,13 +325,12 @@
             </div>
         </section>
 
-        <!-- ===== CONTACT ===== -->
         <section id="contact" class="section contact">
             <div class="wrap split">
                 <h2 data-en="Contact">Contact</h2>
                 <div>
                     <p class="lead" data-en="I am open to internships and projects in business intelligence and data analytics.">Je suis ouverte aux stages et aux projets en intelligence d’affaires et en analyse de données.</p>
-                    <p class="email"><a href="mailto:marwa.houmayed@gmail.com">marwa.houmayed@gmail.com</a></p>
+                    <p class="email"><a href="mailto:marwa.houmayed@umontreal.ca">marwa.houmayed@umontreal.ca</a></p>
                     <ul class="links">
                         <li><a href="https://www.linkedin.com/in/marwa-houmayed" rel="me">LinkedIn</a></li>
                         <li><a href="https://github.com/sweetsm" rel="me">GitHub</a></li>
