@@ -13,8 +13,8 @@
     <meta property="og:title" content="Marwa Houmayed | Intelligence d’affaires et analyse de données">
     <meta property="og:description" content="Tableau de bord financier, analyse de données, SQL et intelligence d’affaires.">
     <meta property="og:url" content="https://sweetsm.github.io/portfolio/">
-    <meta property="og:image" content="https://sweetsm.github.io/portfolio/smartwealth.jpg">
-    <meta property="og:image:alt" content="Tableau de bord SmartWealth">
+    <meta property="og:image" content="https://sweetsm.github.io/portfolio/images/partage.jpg">
+    <meta property="og:image:alt" content="Vue d’ensemble de SmartWealth 2.0, données simulées">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:locale" content="fr_CA">
     <meta property="og:locale:alternate" content="en_CA">
@@ -128,41 +128,170 @@
             <div class="wrap">
                 <h2 data-en="Projects">Projets</h2>
 
-                <article class="feature">
-                    <figure class="capture">
-                        <img src="smartwealth.jpg" width="1000" height="620" loading="lazy"
-                             alt="Portefeuille SmartWealth : valeur totale, montant investi, gains, variation du jour et graphique de répartition."
-                             data-en-alt="SmartWealth portfolio: total value, amount invested, gains, daily change and allocation chart (interface in French).">
-                        <figcaption data-en="Sample data">Données d’exemple</figcaption>
-                    </figure>
-                    <div>
-                        <h3>SmartWealth</h3>
-                        <p class="context" data-en="Personal project, digital finance">Projet personnel, finance numérique</p>
-                        <p data-en="A financial dashboard to look up a stock, track a portfolio and compare securities.">Un tableau de bord financier pour rechercher une action, suivre un portefeuille et comparer des titres.</p>
-                        <p data-en="Its calculations are separated from the interface and covered by 13 unit tests. When the data source is unavailable, a demo mode takes over automatically.">Ses calculs sont séparés de l’interface et vérifiés par 13 tests unitaires. Si la source de données est indisponible, un mode démo prend automatiquement le relais.</p>
-                        <ul class="links">
-                            <li hidden><a data-link="smartwealthDemo" aria-label="Voir la démo de SmartWealth" data-en-aria-label="View the demo of SmartWealth" data-en="View the demo">Voir la démo</a></li>
-                            <li hidden><a data-link="smartwealthCode" aria-label="Code source de SmartWealth" data-en-aria-label="Source code of SmartWealth" data-en="Source code">Code source</a></li>
-                        </ul>
+                <article class="case">
+                    <div class="case-intro">
+                        <div>
+                            <h3>SmartWealth 2.0</h3>
+                            <p class="context" data-en="Personal project, completed and published">Projet personnel, terminé et publié</p>
+                        </div>
+                        <div>
+                            <p class="lead" data-en="Can we trust these numbers, and what should we conclude from them?">Peut-on se fier à ces chiffres, et que faut-il en conclure ?</p>
+                            <p data-en="A portfolio analytics application that connects business intelligence, financial analytics and decision support.">Une application d’analyse de portefeuille qui relie intelligence d’affaires, analyse financière et aide à la décision.</p>
+                            <div class="actions">
+                                <a class="button" data-link="smartwealthDemo" hidden aria-label="Voir la démo de SmartWealth 2.0" data-en-aria-label="View the demo of SmartWealth 2.0" data-en="View the demo">Voir la démo</a>
+                                <a class="button button-outline" data-link="smartwealthCode" hidden aria-label="Code source de SmartWealth 2.0" data-en-aria-label="Source code of SmartWealth 2.0" data-en="Source code">Code source</a>
+                                <a class="button button-outline" data-link="smartwealthRelease" hidden aria-label="Version 2.0.0 de SmartWealth" data-en-aria-label="Version 2.0.0 of SmartWealth" data-en="Version 2.0.0">Version 2.0.0</a>
+                            </div>
+                        </div>
                     </div>
-                    <dl class="facts">
-                        <div>
-                            <dt data-en="Features">Fonctionnalités</dt>
-                            <dd data-en="Stock search, portfolio tracking, comparison of up to 3 stocks, related news, purchase calculator">Recherche d’actions, suivi de portefeuille, comparaison de 3 actions au maximum, actualités liées, calculateur d’achat</dd>
+
+                    <div class="gallery" id="galerie" role="group" aria-label="Captures de SmartWealth 2.0" data-en-aria-label="Screenshots of SmartWealth 2.0">
+                        <ul class="gallery-tabs">
+                            <li><a href="#vue-overview" id="onglet-overview" data-en="Overview">Vue d’ensemble</a></li>
+                            <li><a href="#vue-decision" id="onglet-decision" data-en="Decision summary">Synthèse décisionnelle</a></li>
+                            <li><a href="#vue-performance" id="onglet-performance" data-en="Performance">Performance</a></li>
+                            <li><a href="#vue-quality" id="onglet-quality" data-en="Data quality">Qualité des données</a></li>
+                            <li><a href="#vue-lab" id="onglet-lab" lang="en" data-en="Scenario Lab">Scenario Lab</a></li>
+                            <li><a href="#vue-shock" id="onglet-shock" data-en="Market shock">Choc de marché</a></li>
+                            <li><a href="#vue-report" id="onglet-report" data-en="PDF report">Rapport PDF</a></li>
+                        </ul>
+                        <div class="gallery-stage">
+                        <div class="view" id="vue-overview">
+                            <a class="view-image" href="images/overview-fr-1600.webp" data-en-href="images/overview-en-1600.webp" aria-label="Agrandir : Vue d’ensemble" data-en-aria-label="Enlarge: Overview">
+                                <img src="images/overview-fr-800.webp" data-en-src="images/overview-en-800.webp" srcset="images/overview-fr-800.webp 800w, images/overview-fr-1600.webp 1600w" data-en-srcset="images/overview-en-800.webp 800w, images/overview-en-1600.webp 1600w" sizes="(max-width: 1200px) 92vw, 1060px" width="1600" height="1000" loading="lazy" alt="Le résultat, l’indice et l’origine du risque sur un seul écran. Chaque pétale est un titre : son angle montre son poids, sa surface montre sa part du risque." data-en-alt="The result, the index and the source of the risk on one screen. Each petal is a holding: its angle shows its weight, its area shows its share of risk.">
+                            </a>
+                            <p class="view-caption" data-en="The result, the index and the source of the risk on one screen. Each petal is a holding: its angle shows its weight, its area shows its share of risk.">Le résultat, l’indice et l’origine du risque sur un seul écran. Chaque pétale est un titre : son angle montre son poids, sa surface montre sa part du risque.</p>
                         </div>
-                        <div>
-                            <dt data-en="Financial metrics">Indicateurs financiers</dt>
-                            <dd data-en="Total value, amount invested, weighted average price, gains and losses in $ and %, daily change">Valeur totale, montant investi, prix moyen pondéré, gains et pertes en $ et en %, variation du jour</dd>
+                        <div class="view" id="vue-decision">
+                            <a class="view-image" href="images/decision-fr-1600.webp" data-en-href="images/decision-en-1600.webp" aria-label="Agrandir : Synthèse décisionnelle" data-en-aria-label="Enlarge: Decision summary">
+                                <img src="images/decision-fr-800.webp" data-en-src="images/decision-en-800.webp" srcset="images/decision-fr-800.webp 800w, images/decision-fr-1600.webp 1600w" data-en-srcset="images/decision-en-800.webp 800w, images/decision-en-1600.webp 1600w" sizes="(max-width: 1200px) 92vw, 1060px" width="1600" height="1000" loading="lazy" alt="Des constats produits par des règles fixes. Chacun présente ses chiffres, ce qu’ils veulent dire et leur limite." data-en-alt="Findings produced by fixed rules. Each one gives its figures, what they mean and their limit.">
+                            </a>
+                            <p class="view-caption" data-en="Findings produced by fixed rules. Each one gives its figures, what they mean and their limit.">Des constats produits par des règles fixes. Chacun présente ses chiffres, ce qu’ils veulent dire et leur limite.</p>
                         </div>
-                        <div>
-                            <dt data-en="Visualizations">Visualisations</dt>
-                            <dd data-en="30-day price history and portfolio allocation">Évolution du prix sur 30 jours et répartition du portefeuille</dd>
+                        <div class="view" id="vue-performance">
+                            <a class="view-image" href="images/performance-fr-1600.webp" data-en-href="images/performance-en-1600.webp" aria-label="Agrandir : Performance" data-en-aria-label="Enlarge: Performance">
+                                <img src="images/performance-fr-800.webp" data-en-src="images/performance-en-800.webp" srcset="images/performance-fr-800.webp 800w, images/performance-fr-1600.webp 1600w" data-en-srcset="images/performance-en-800.webp 800w, images/performance-en-1600.webp 1600w" sizes="(max-width: 1200px) 92vw, 1060px" width="1600" height="1000" loading="lazy" alt="Le portefeuille, l’indice et un titre suivi sur trois ans, avec le recul depuis le plus haut." data-en-alt="The portfolio, the index and one followed holding over three years, with the decline from the high.">
+                            </a>
+                            <p class="view-caption" data-en="The portfolio, the index and one followed holding over three years, with the decline from the high.">Le portefeuille, l’indice et un titre suivi sur trois ans, avec le recul depuis le plus haut.</p>
                         </div>
-                        <div>
-                            <dt data-en="Technologies">Technologies</dt>
-                            <dd data-en="JavaScript, Chart.js, Alpha Vantage REST API, HTML and CSS">JavaScript, Chart.js, API REST Alpha Vantage, HTML et CSS</dd>
+                        <div class="view" id="vue-quality">
+                            <a class="view-image" href="images/quality-fr-1600.webp" data-en-href="images/quality-en-1600.webp" aria-label="Agrandir : Qualité des données" data-en-aria-label="Enlarge: Data quality">
+                                <img src="images/quality-fr-800.webp" data-en-src="images/quality-en-800.webp" srcset="images/quality-fr-800.webp 800w, images/quality-fr-1600.webp 1600w" data-en-srcset="images/quality-en-800.webp 800w, images/quality-en-1600.webp 1600w" sizes="(max-width: 1200px) 92vw, 1060px" width="1600" height="1000" loading="lazy" alt="Couverture, fraîcheur et anomalies de chaque série. Ici, deux semaines manquantes sont signalées plutôt que corrigées en silence." data-en-alt="Coverage, freshness and anomalies for each series. Here, two missing weeks are reported instead of being silently corrected.">
+                            </a>
+                            <p class="view-caption" data-en="Coverage, freshness and anomalies for each series. Here, two missing weeks are reported instead of being silently corrected.">Couverture, fraîcheur et anomalies de chaque série. Ici, deux semaines manquantes sont signalées plutôt que corrigées en silence.</p>
                         </div>
-                    </dl>
+                        <div class="view" id="vue-lab">
+                            <a class="view-image" href="images/lab-fr-1600.webp" data-en-href="images/lab-en-1600.webp" aria-label="Agrandir : Scenario Lab" data-en-aria-label="Enlarge: Scenario Lab">
+                                <img src="images/lab-fr-800.webp" data-en-src="images/lab-en-800.webp" srcset="images/lab-fr-800.webp 800w, images/lab-fr-1600.webp 1600w" data-en-srcset="images/lab-en-800.webp 800w, images/lab-en-1600.webp 1600w" sizes="(max-width: 1200px) 92vw, 1060px" width="1600" height="1000" loading="lazy" alt="Deux répartitions face à face. On déplace les poids et tous les indicateurs se recalculent." data-en-alt="Two allocations side by side. Move the weights and every indicator is recalculated.">
+                            </a>
+                            <p class="view-caption" data-en="Two allocations side by side. Move the weights and every indicator is recalculated.">Deux répartitions face à face. On déplace les poids et tous les indicateurs se recalculent.</p>
+                        </div>
+                        <div class="view" id="vue-shock">
+                            <a class="view-image" href="images/shock-fr-1600.webp" data-en-href="images/shock-en-1600.webp" aria-label="Agrandir : Choc de marché" data-en-aria-label="Enlarge: Market shock">
+                                <img src="images/shock-fr-800.webp" data-en-src="images/shock-en-800.webp" srcset="images/shock-fr-800.webp 800w, images/shock-fr-1600.webp 1600w" data-en-srcset="images/shock-en-800.webp 800w, images/shock-en-1600.webp 1600w" sizes="(max-width: 1200px) 92vw, 1060px" width="1600" height="1000" loading="lazy" alt="L’effet projeté d’une chute de 20 % de l’indice, avec sa marge d’erreur et la part de chaque titre dans la perte." data-en-alt="The projected effect of a 20% fall in the index, with its margin of error and each holding’s part in the loss.">
+                            </a>
+                            <p class="view-caption" data-en="The projected effect of a 20% fall in the index, with its margin of error and each holding’s part in the loss.">L’effet projeté d’une chute de 20 % de l’indice, avec sa marge d’erreur et la part de chaque titre dans la perte.</p>
+                        </div>
+                        <div class="view" id="vue-report">
+                            <a class="view-image" href="images/report-fr-1600.webp" data-en-href="images/report-en-1600.webp" aria-label="Agrandir : Rapport PDF" data-en-aria-label="Enlarge: PDF report">
+                                <img src="images/report-fr-800.webp" data-en-src="images/report-en-800.webp" srcset="images/report-fr-800.webp 800w, images/report-fr-1600.webp 1600w" data-en-srcset="images/report-en-800.webp 800w, images/report-en-1600.webp 1600w" sizes="(max-width: 1200px) 92vw, 1060px" width="1600" height="1000" loading="lazy" alt="Trois pages du rapport imprimable, qui indique la source des données, la période et les hypothèses." data-en-alt="Three pages of the printable report, which states the data source, the period and the assumptions.">
+                            </a>
+                            <p class="view-caption" data-en="Three pages of the printable report, which states the data source, the period and the assumptions.">Trois pages du rapport imprimable, qui indique la source des données, la période et les hypothèses.</p>
+                        </div>
+                        </div>
+                        <div class="gallery-foot">
+                            <p data-en="Simulated data, fictional companies">Données simulées, sociétés fictives</p>
+                            <div class="gallery-nav" hidden>
+                                <button type="button" data-step="-1" data-en="Previous">Précédente</button>
+                                <button type="button" data-step="1" data-en="Next">Suivante</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-parts">
+                        <section class="case-part">
+                            <h4 data-en="Business problem and objectives">Problématique et objectifs</h4>
+                            <div>
+                                <p data-en="A portfolio dashboard often shows how much was gained. It rarely says whether the data is complete, where the risk comes from, or whether a gap with the market is significant.">Un tableau de bord de portefeuille montre souvent combien on a gagné. Il dit rarement si les données sont complètes, d’où vient le risque, ni si un écart avec le marché est significatif.</p>
+                                <p data-en="SmartWealth 2.0 follows the full path from data to decision: check, measure, explain, simulate, then share.">SmartWealth 2.0 suit le parcours complet, de la donnée à la décision : vérifier, mesurer, expliquer, simuler, puis transmettre.</p>
+                            </div>
+                        </section>
+                        <section class="case-part">
+                            <h4 data-en="Data: collection, transformation and quality">Données : collecte, transformation et qualité</h4>
+                            <div>
+                                <p data-en="Weekly prices come from a dataset simulated in Python or from the Alpha Vantage API. They are aligned in time and converted to a single currency before any return is calculated.">Les cours hebdomadaires viennent d’un jeu simulé en Python ou de l’API Alpha Vantage. Ils sont alignés dans le temps et convertis dans une même devise avant tout calcul de rendement.</p>
+                                <p data-en="Each series is checked for coverage, freshness, missing weeks, unusual changes and splits. If a required price or exchange rate is missing, the analysis is suspended instead of being calculated on part of the portfolio.">Chaque série est contrôlée : couverture, fraîcheur, semaines manquantes, variations inhabituelles et fractionnements. S’il manque un prix ou un taux de change nécessaire, l’analyse est suspendue plutôt que calculée sur une partie du portefeuille.</p>
+                            </div>
+                        </section>
+                        <section class="case-part">
+                            <h4 data-en="Performance, risk and statistics">Performance, risque et statistiques</h4>
+                            <div>
+                                <div class="table-scroll" tabindex="0" role="region" aria-label="Questions et indicateurs" data-en-aria-label="Questions and indicators">
+                                <table class="questions">
+                                    <caption data-en="Demo results over three years, based on simulated data. They do not describe any real market.">Résultats de la démo sur trois ans, à partir de données simulées. Ils ne décrivent aucun marché réel.</caption>
+                                    <thead><tr><th scope="col" data-en="Question">Question</th><th scope="col" data-en="Indicators">Indicateurs</th><th scope="col" data-en="In the demo">Dans la démo</th></tr></thead>
+                                    <tbody>
+                                    <tr>
+                                        <th scope="row" data-en="Is the portfolio doing better than the market?">Le portefeuille fait-il mieux que le marché ?</th>
+                                        <td data-en="Cumulative and annualized return, compared with an index">Rendement cumulé et annualisé, comparés à un indice</td>
+                                        <td data-en="+121.3%, against +38.2% for the index">+121,3 %, contre +38,2 % pour l’indice</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-en="Does the return reward the risk taken?">Le rendement rémunère-t-il le risque pris ?</th>
+                                        <td data-en="Volatility and Sharpe ratio, with its margin of error">Volatilité et ratio de Sharpe, avec sa marge d’erreur</td>
+                                        <td data-en="Sharpe ratio of 1.30 ± 1.15">Ratio de Sharpe de 1,30 ± 1,15</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-en="How bad was the worst fall?">Quelle a été la pire chute ?</th>
+                                        <td data-en="Maximum drawdown and time to recover">Perte maximale et durée de la récupération</td>
+                                        <td data-en="−13.9%">−13,9 %</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-en="Where does the risk come from?">D’où vient le risque ?</th>
+                                        <td data-en="Risk contribution, correlations and effective number of holdings">Contribution au risque, corrélations et nombre effectif de titres</td>
+                                        <td data-en="One holding weighs 27.2% and carries 45.1% of the risk">Un titre pèse 27,2 % et porte 45,1 % du risque</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-en="What happens if the market falls?">Que se passe-t-il si le marché chute ?</th>
+                                        <td data-en="Beta, R² and projected shock">Bêta, R² et choc projeté</td>
+                                        <td data-en="−20.0% ± 2.5% for a 20% fall">−20,0 % ± 2,5 % pour une chute de 20 %</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                                </div>
+                                <p data-en="The gap between the Sharpe ratios of the portfolio and the index barely exceeds its margin of error, and it is no longer conclusive over one year or five years. The application shows this limit next to the result.">L’écart entre les ratios de Sharpe du portefeuille et de l’indice dépasse à peine sa marge d’erreur, et il n’est plus concluant sur un an ni sur cinq ans. L’application affiche cette limite à côté du résultat.</p>
+                            </div>
+                        </section>
+                        <section class="case-part">
+                            <h4 data-en="Scenarios and shock simulations">Scénarios et simulations de chocs</h4>
+                            <div>
+                                <p data-en="The Scenario Lab compares the current portfolio with another allocation. It applies a shock to the market, a holding or a currency, and replays the worst 4, 13 and 26-week periods. Historical simulations and projections are always shown separately.">Le Scenario Lab compare le portefeuille actuel à une autre répartition. Il applique un choc au marché, à un titre ou à une devise, et rejoue les pires périodes de 4, 13 et 26 semaines. Les simulations historiques et les projections sont toujours présentées séparément.</p>
+                            </div>
+                        </section>
+                        <section class="case-part">
+                            <h4 data-en="Decision support and reporting">Aide à la décision et reporting</h4>
+                            <div>
+                                <p data-en="Eleven explicit rules turn the indicators into findings, with their evidence and limits. The tool gives no advice to buy or sell: the decision stays with the user.">Onze règles explicites transforment les indicateurs en constats, avec leurs preuves et leurs limites. L’outil ne donne aucun conseil d’achat ou de vente : la décision reste à l’utilisateur.</p>
+                                <p data-en="Results can be shared as a PDF report and four CSV files, for use in Excel, Power BI or Python.">Les résultats se partagent dans un rapport PDF et quatre fichiers CSV, à reprendre dans Excel, Power BI ou Python.</p>
+                            </div>
+                        </section>
+                        <section class="case-part">
+                            <h4 data-en="Validation">Validation</h4>
+                            <div>
+                                <dl class="proofs">
+                                    <div><dt>147</dt><dd data-en="JavaScript tests passed">tests JavaScript réussis</dd></div>
+                                    <div><dt>19</dt><dd data-en="reference scenarios recalculated separately in Python, with matching results">scénarios de référence recalculés séparément en Python, avec des résultats concordants</dd></div>
+                                </dl>
+                                <p class="status-note" data-en="These checks cover the calculations and the demo, which uses simulated data. Live data mode, with real prices from Alpha Vantage, is available, but its functional tests are not finished.">Ces vérifications portent sur les calculs et sur la démo, qui utilise des données simulées. Le mode Live data, avec les cours réels d’Alpha Vantage, est disponible, mais ses tests fonctionnels ne sont pas terminés.</p>
+                            </div>
+                        </section>
+                        <section class="case-part">
+                            <h4 data-en="Technologies">Technologies</h4>
+                            <div>
+                                <p data-en="JavaScript, SVG, HTML and CSS for the application. Python, pandas and NumPy for the simulated data and the validation. Alpha Vantage API, Git and GitHub Pages.">JavaScript, SVG, HTML et CSS pour l’application. Python, pandas et NumPy pour les données simulées et la validation. API Alpha Vantage, Git et GitHub Pages.</p>
+                            </div>
+                        </section>
+                    </div>
                 </article>
 
                 <article class="feature">
@@ -372,5 +501,14 @@
             <p>© 2026 Marwa Houmayed, Montréal</p>
         </div>
     </footer>
+    <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+        <div class="viewer-bar">
+            <p id="viewerTitle"></p>
+            <button type="button" data-step="-1" data-en="Previous">Précédente</button>
+            <button type="button" data-step="1" data-en="Next">Suivante</button>
+            <button type="button" data-close data-en="Close">Fermer</button>
+        </div>
+        <div class="viewer-image" tabindex="0" role="region" aria-label="Capture agrandie" data-en-aria-label="Enlarged screenshot"><img alt=""></div>
+    </dialog>
 </body>
 </html>
