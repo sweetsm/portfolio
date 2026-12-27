@@ -1,8 +1,9 @@
 const CV = { fr: '', en: '' };
 
 const LINKS = {
-    smartwealthDemo: 'https://marwahoumayed22.github.io/SmartWealth/?demo',
-    smartwealthCode: 'https://github.com/marwahoumayed22/SmartWealth',
+    smartwealthDemo: 'https://sweetsm.github.io/SmartWealth/',
+    smartwealthCode: 'https://github.com/sweetsm/SmartWealth',
+    smartwealthRelease: 'https://github.com/sweetsm/SmartWealth/releases/tag/v2.0.0',
     montrealDemo: '',
     montrealCode: ''
 };
@@ -53,7 +54,95 @@ function showOptionalContent() {
     });
 }
 
-const TRANSLATED_ATTRIBUTES = ['content', 'aria-label', 'alt'];
+const gallery = document.getElementById('galerie');
+const galleryTabs = [...gallery.querySelectorAll('.gallery-tabs a')];
+const views = [...gallery.querySelectorAll('.view')];
+const viewer = document.getElementById('viewer');
+let currentView = 0;
+
+function showView(index, moveFocus) {
+    currentView = (index + views.length) % views.length;
+
+    views.forEach((view, i) => { view.hidden = i !== currentView; });
+    galleryTabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === currentView));
+        tab.tabIndex = i === currentView ? 0 : -1;
+    });
+
+    const tab = galleryTabs[currentView];
+    const list = tab.closest('ul');
+    list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    if (moveFocus) tab.focus({ preventScroll: true });
+    if (viewer.open) fillViewer();
+}
+
+function fillViewer() {
+    const view = views[currentView];
+    const image = viewer.querySelector('img');
+    image.src = view.querySelector('a').href;
+    image.alt = view.querySelector('img').alt;
+    document.getElementById('viewerTitle').textContent = galleryTabs[currentView].textContent;
+    viewer.querySelector('.viewer-image').scrollTo(0, 0);
+}
+
+function setUpGallery() {
+    gallery.querySelector('.gallery-tabs').setAttribute('role', 'tablist');
+    gallery.querySelector('.gallery-nav').hidden = false;
+
+    galleryTabs.forEach((tab, i) => {
+        tab.closest('li').setAttribute('role', 'presentation');
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', views[i].id);
+        views[i].setAttribute('role', 'tabpanel');
+        views[i].setAttribute('aria-labelledby', tab.id);
+
+        tab.addEventListener('click', event => {
+            event.preventDefault();
+            showView(i);
+        });
+    });
+
+    gallery.querySelector('.gallery-tabs').addEventListener('keydown', event => {
+        const target = {
+            ArrowRight: currentView + 1,
+            ArrowLeft: currentView - 1,
+            Home: 0,
+            End: views.length - 1
+        }[event.key];
+        if (target === undefined && event.key !== ' ') return;
+        event.preventDefault();
+        if (target !== undefined) showView(target, true);
+    });
+
+    [gallery, viewer].forEach(area => area.addEventListener('click', event => {
+        const button = event.target.closest('[data-step]');
+        if (button) showView(currentView + Number(button.dataset.step));
+    }));
+
+    views.forEach(view => view.querySelector('a').addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
+        event.preventDefault();
+        viewer.showModal();
+        fillViewer();
+    }));
+
+    viewer.addEventListener('click', event => {
+        if (event.target.closest('[data-close]') || event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+        views[currentView].querySelector('a').focus({ preventScroll: true });
+    });
+    viewer.addEventListener('keydown', event => {
+        const image = viewer.querySelector('.viewer-image');
+        if (image.scrollWidth > image.clientWidth && document.activeElement === image) return;
+        if (event.key === 'ArrowRight') showView(currentView + 1);
+        if (event.key === 'ArrowLeft') showView(currentView - 1);
+    });
+
+    showView(0);
+}
+
+const TRANSLATED_ATTRIBUTES = ['content', 'aria-label', 'alt', 'href', 'src', 'srcset'];
 const frenchText = new Map();
 const frenchAttributes = new Map();
 const langToggle = document.getElementById('langToggle');
@@ -68,16 +157,21 @@ function setLanguage(language) {
 
     TRANSLATED_ATTRIBUTES.forEach(attribute => {
         document.querySelectorAll(`[data-en-${attribute}]`).forEach(element => {
-            if (!frenchAttributes.has(element)) frenchAttributes.set(element, element.getAttribute(attribute));
-            element.setAttribute(attribute, isEnglish
+            if (!frenchAttributes.has(element)) frenchAttributes.set(element, {});
+            const french = frenchAttributes.get(element);
+            if (!(attribute in french)) french[attribute] = element.getAttribute(attribute);
+            const value = isEnglish
                 ? element.getAttribute(`data-en-${attribute}`)
-                : frenchAttributes.get(element));
+                : frenchAttributes.get(element)[attribute];
+            if (element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
         });
     });
 
     document.querySelectorAll('[data-link="cv"][href]').forEach(link => {
         link.href = CV[language] || CV.fr || CV.en;
     });
+
+    if (viewer.open) fillViewer();
 
     document.querySelector('link[rel="canonical"]').href = SITE_URL + (isEnglish ? '?lang=en' : '');
 
@@ -142,6 +236,7 @@ const sectionObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('main > section').forEach(section => sectionObserver.observe(section));
 
 showOptionalContent();
+setUpGallery();
 setTheme(root.dataset.theme);
 
 const requestedLanguage = new URLSearchParams(location.search).get('lang') || readSetting('language');
